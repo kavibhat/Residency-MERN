@@ -420,27 +420,27 @@ docker images | grep hotel
 ### Step 3 — Apply Manifests in Order
 
 ```bash
-# 1. Create namespace first
-kubectl apply -f k8s/namespace.yaml
+ 1. Create namespace first
+kubectl apply -f namespace.yaml
 
 # 2. Deploy MongoDB (data tier)
-kubectl apply -f k8s/mongodb/
+kubectl apply -f mongodb.yaml
 
 # Wait for MongoDB to be ready
 kubectl wait --for=condition=ready pod \
-  -l app=mongodb -n hotel --timeout=90s
+  -l app=mongodb -n grand-residency --timeout=90s
 
 # 3. Deploy Backend API (application tier)
-kubectl apply -f k8s/backend/
+kubectl apply -f backend.yaml
 
 # Wait for backend
-kubectl rollout status deployment/backend -n hotel
+kubectl rollout status deployment/backend -n grand-residency
 
 # 4. Deploy Frontend (presentation tier)
-kubectl apply -f k8s/frontend/
+kubectl apply -f frontend.yaml
 
 # Wait for frontend
-kubectl rollout status deployment/frontend -n hotel
+kubectl rollout status deployment/frontend -n grand-residency
 
 # 5. Apply Ingress
 kubectl apply -f k8s/ingress/
